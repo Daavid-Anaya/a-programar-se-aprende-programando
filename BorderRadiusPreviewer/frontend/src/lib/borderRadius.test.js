@@ -2,41 +2,41 @@ import { describe, it, expect } from 'vitest'
 import { buildBorderRadiusValue, formatBorderRadiusDeclaration } from './borderRadius'
 
 describe('buildBorderRadiusValue', () => {
-    it('devuelve un valor cuando todas las esquinas son iguales', () => {
-        const horizontal = { topLeft: 20, topRight: 20, bottomRight: 20, bottomLeft: 20 }
-        const unit = 'px'
-
+    it.each([
+        {
+            description: 'devuelve un valor cuando todas las esquinas son iguales',
+            horizontal: { topLeft: 20, topRight: 20, bottomRight: 20, bottomLeft: 20 },
+            unit: 'px',
+            expected: '20px'
+        },
+        {
+            description: 'devuelve dos valores cuando esquinas opuestas coinciden',
+            horizontal: { topLeft: 10, topRight: 30, bottomRight: 10, bottomLeft: 30 },
+            unit: 'px',
+            expected: '10px 30px'
+        },
+        {
+            description: 'devuelve tres valores cuando topRight y bottomLeft coinciden',
+            horizontal: {topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 20},
+            unit: 'px',
+            expected: '10px 20px 30px'
+        },
+        {
+            description: 'devuelve cuatro valores cuando todas las esquinas son distintas',
+            horizontal: { topLeft: 10, topRight: 30, bottomRight: 20, bottomLeft: 40 },
+            unit: 'px',
+            expected: '10px 30px 20px 40px'
+        },
+        {
+            description: 'respeta unidades diferentes a px',
+            horizontal: { topLeft: 10 , topRight: 20, bottomRight: 30, bottomLeft: 40 },
+            unit: '%',
+            expected: '10% 20% 30% 40%'
+        },
+    ])('$description', ({ horizontal, unit, expected }) => {
         const result = buildBorderRadiusValue({ horizontal, unit })
-
-        expect(result).toBe('20px')
-    })
-
-    it('devuelve dos valores cuando esquinas opuestas coinciden', () => {
-        // 1. Preparar los datos de entrada
-        const horizontal = { topLeft: 10, topRight: 30, bottomRight: 10, bottomLeft: 30 }
-        const unit = 'px'
-
-        const result = buildBorderRadiusValue({ horizontal, unit })
-
-        expect(result).toBe('10px 30px')
-    })
-
-    it('devuelve tres valores cuando topRight y bottomLeft coinciden', () => {
-        const horizontal = { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 20 }
-        const unit = 'px'
-
-        const result = buildBorderRadiusValue({ horizontal, unit })
-
-        expect(result).toBe('10px 20px 30px')
-    })
-
-    it('devuelve cuatro valores cuando todas las esquinas son distintas', () => {
-        const horizontal = { topLeft: 10, topRight: 30, bottomRight: 20, bottomLeft: 40 }
-        const unit = 'px'
-
-        const result = buildBorderRadiusValue({ horizontal, unit })
-
-        expect(result).toBe('10px 30px 20px 40px')
+        
+        expect(result).toBe(expected)
     })
 })
 
