@@ -1,16 +1,26 @@
 export function buildBorderRadiusValue({ horizontal, unit }) {
-    if (horizontal.topLeft === horizontal.topRight && horizontal.topRight === horizontal.bottomRight &&
-        horizontal.bottomRight === horizontal.bottomLeft ) {
-        return horizontal.topLeft + unit
-    } else if (horizontal.topLeft === horizontal.bottomRight && horizontal.topRight === horizontal.bottomLeft) {
-        return horizontal.topLeft + unit + ' ' + horizontal.topRight + unit
-    } else if (horizontal.topRight === horizontal.bottomLeft) {
-        return horizontal.topLeft + unit + ' ' + horizontal.topRight + unit + ' ' + horizontal.bottomRight + unit
+    return shortenRadii(horizontal).map(corner => formatRadiusValue(corner, unit)).join(' ')
+}
+
+function shortenRadii(horizontal) {
+    const { topLeft, topRight, bottomRight, bottomLeft } = horizontal
+
+    if (topLeft === topRight && topRight === bottomRight &&
+        bottomRight === bottomLeft ) {
+        return [topLeft]
+    } else if (topLeft === bottomRight && topRight === bottomLeft) {
+        return [topLeft, topRight]
+    } else if (topRight === bottomLeft) {
+        return [topLeft, topRight, bottomRight]
     }
 
-    return horizontal.topLeft + unit + ' ' + horizontal.topRight + unit + ' ' + horizontal.bottomRight + unit + ' ' + horizontal.bottomLeft + unit
+    return [topLeft, topRight, bottomRight, bottomLeft]
+}
+
+function formatRadiusValue(corner, unit) {
+    return corner + unit
 }
 
 export function formatBorderRadiusDeclaration(value) {
-    return 'border-radius: ' + value + ';'
+    return `border-radius: ${value};`
 }
