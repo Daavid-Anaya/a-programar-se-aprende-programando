@@ -10,10 +10,22 @@ describe('buildBorderRadiusValue', () => {
             expected: '20px'
         },
         {
+            description: 'devuelve 0 cuando todas las esquinas son iguales a 0',
+            horizontal: { topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 },
+            unit: 'px',
+            expected: '0'
+        },
+        {
             description: 'devuelve dos valores cuando esquinas opuestas coinciden',
             horizontal: { topLeft: 10, topRight: 30, bottomRight: 10, bottomLeft: 30 },
             unit: 'px',
             expected: '10px 30px'
+        },
+        {
+            description: 'devuelve dos valores cuando esquinas opuestas coinciden y una de ellas es 0',
+            horizontal: { topLeft: 0, topRight: 20, bottomRight: 0, bottomLeft: 20 },
+            unit: 'px',
+            expected: '0 20px'
         },
         {
             description: 'devuelve tres valores cuando topRight y bottomLeft coinciden',
@@ -35,7 +47,7 @@ describe('buildBorderRadiusValue', () => {
         },
     ])('$description', ({ horizontal, unit, expected }) => {
         const result = buildBorderRadiusValue({ horizontal, unit })
-        
+
         expect(result).toBe(expected)
     })
 })

@@ -18,7 +18,7 @@ function shortenRadii(horizontal) {
 }
 
 function formatRadiusValue(corner, unit) {
-    return corner + unit
+    return corner === 0 ? '0' : `${corner}${unit}`
 }
 
 export function formatBorderRadiusDeclaration(value) {
