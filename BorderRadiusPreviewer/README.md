@@ -231,5 +231,6 @@ Ejemplo: horizontales `10px 10px 10px 10px` y verticales `20px 20px 20px 20px` �
 | Se eliminó un carácter que no es un dígito | Solo se permiten números enteros. | RF-06 |
 | Se ajustó un valor al máximo en `px` | El valor máximo es 200 px. | RF-06 |
 | Se ajustó un valor al máximo en `%` | El valor máximo es 100 %. | RF-06 |
+| Se eliminó un carácter y además se ajustó el valor al máximo (ej. `2a50` en `px`) | Los dos mensajes, en ese orden: Solo se permiten números enteros. El valor máximo es 200 px. | RF-06 |
 | La copia tuvo éxito | CSS copiado al portapapeles. | RF-12 |
 | La copia falló | No se pudo copiar. Seleccione el código y cópielo manualmente. | RF-13 |
