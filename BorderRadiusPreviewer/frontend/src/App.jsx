@@ -7,21 +7,9 @@ function App() {
   const [horizontal, setHorizontal] = useState({ topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 });
   const [unit] = useState('px');
 
-  const handleTopLeftChange = (value) => {
-    setHorizontal({ ...horizontal, topLeft: value });
-  };
-
-  const handleTopRightChange = (value) => {
-    setHorizontal({ ...horizontal, topRight: value });
-  };
-
-  const handleBottomRightChange = (value) => {
-    setHorizontal({ ...horizontal, bottomRight: value });
-  };
-
-  const handleBottomLeftChange = (value) => {
-    setHorizontal({ ...horizontal, bottomLeft: value });
-  };
+  const handleCornerChange = (corner, value) => {
+    setHorizontal({ ...horizontal, [corner]: value });
+  }
 
   const radiusValue = buildBorderRadiusValue({ horizontal, unit });
   const formattedDeclaration = formatBorderRadiusDeclaration(radiusValue);
@@ -38,10 +26,10 @@ function App() {
       </section>
 
       <section>
-        <CornerControl id="top-left" label="Superior Izquierda" value={horizontal.topLeft} onChange={handleTopLeftChange} />
-        <CornerControl id="top-right" label="Superior Derecha" value={horizontal.topRight} onChange={handleTopRightChange} />
-        <CornerControl id="bottom-right" label="Inferior Derecha" value={horizontal.bottomRight} onChange={handleBottomRightChange} />
-        <CornerControl id="bottom-left" label="Inferior Izquierda" value={horizontal.bottomLeft} onChange={handleBottomLeftChange} />
+        <CornerControl id="top-left" label="Superior izquierda" value={horizontal.topLeft} onChange={(value) => handleCornerChange('topLeft', value)} />
+        <CornerControl id="top-right" label="Superior derecha" value={horizontal.topRight} onChange={(value) => handleCornerChange('topRight', value)} />
+        <CornerControl id="bottom-right" label="Inferior derecha" value={horizontal.bottomRight} onChange={(value) => handleCornerChange('bottomRight', value)} />
+        <CornerControl id="bottom-left" label="Inferior izquierda" value={horizontal.bottomLeft} onChange={(value) => handleCornerChange('bottomLeft', value)} />
       </section>
     </main>
   )
