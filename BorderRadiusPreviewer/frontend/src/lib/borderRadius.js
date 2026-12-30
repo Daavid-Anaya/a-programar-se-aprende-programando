@@ -1,9 +1,25 @@
-export function buildBorderRadiusValue({ horizontal, unit }) {
-    return shortenRadii(horizontal).map(corner => formatRadiusValue(corner, unit)).join(' ')
+export function buildBorderRadiusValue({ horizontal, vertical, unit }) {
+    const horizontalValue = formatRadii(horizontal, unit)
+
+    if (vertical === undefined) {
+        return horizontalValue
+    }
+
+    const verticalValue = formatRadii(vertical, unit)
+    
+    if (horizontalValue === verticalValue) {
+        return horizontalValue
+    }
+    
+    return `${horizontalValue} / ${verticalValue}`
 }
 
-function shortenRadii(horizontal) {
-    const { topLeft, topRight, bottomRight, bottomLeft } = horizontal
+function formatRadii(radii, unit) {
+    return shortenRadii(radii).map(corner => formatRadiusValue(corner, unit)).join(' ')
+}
+
+function shortenRadii(radii) {
+    const { topLeft, topRight, bottomRight, bottomLeft } = radii
 
     if (topLeft === topRight && topRight === bottomRight &&
         bottomRight === bottomLeft ) {

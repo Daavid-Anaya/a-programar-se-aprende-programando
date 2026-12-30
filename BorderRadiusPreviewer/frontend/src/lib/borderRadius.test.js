@@ -50,6 +50,34 @@ describe('buildBorderRadiusValue', () => {
 
         expect(result).toBe(expected)
     })
+
+    it.each([
+        {
+            description: 'separa con una barra los radios horizontales y verticales',
+            horizontal: { topLeft: 10, topRight: 10, bottomRight: 10, bottomLeft: 10 },
+            vertical: { topLeft: 20, topRight: 20, bottomRight: 20, bottomLeft: 20 },
+            unit: 'px',
+            expected: '10px / 20px'
+        },
+        {
+            description: 'devuelve ocho valores cuando todos los radios son distintos',
+            horizontal: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 },
+            vertical: { topLeft: 40, topRight: 30, bottomRight: 20, bottomLeft: 10 },
+            unit: 'px',
+            expected: '10px 20px 30px 40px / 40px 30px 20px 10px'
+        },
+        {
+            description: 'omite la barra cuando los verticales son iguales a los horizontales',
+            horizontal: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 },
+            vertical: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 },
+            unit: 'px',
+            expected: '10px 20px 30px 40px'
+        }
+    ])('$description', ({ horizontal, vertical, unit, expected }) => {
+        const result = buildBorderRadiusValue({ horizontal, vertical, unit })
+
+        expect(result).toBe(expected)
+    })
 })
 
 describe('formatBorderRadiusDeclaration', () => {
