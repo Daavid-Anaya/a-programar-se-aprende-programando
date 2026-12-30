@@ -27,6 +27,7 @@ function App() {
       bottomRight: Math.min(horizontal.bottomRight, max),
       bottomLeft: Math.min(horizontal.bottomLeft, max)
     })
+    setWarnings({ topLeft: null, topRight: null, bottomRight: null, bottomLeft: null });
   }
 
   const radii = { 
