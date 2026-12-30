@@ -1,17 +1,26 @@
 import { useState } from 'react'
 import './App.css'
-import {buildBorderRadiusValue, formatBorderRadiusDeclaration } from './lib/borderRadius'
+import { buildBorderRadiusValue, formatBorderRadiusDeclaration } from './lib/borderRadius'
 import { CornerControl } from './components/CornerControl'
+import { sanitizeRadius } from './lib/sanitizeRadius'
 
 function App() {
   const [horizontal, setHorizontal] = useState({ topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 });
   const [unit] = useState('px');
 
-  const handleCornerChange = (corner, value) => {
+  const handleCornerChange = (corner, rawValue) => {
+    const { value } = sanitizeRadius(rawValue, unit);
+
     setHorizontal({ ...horizontal, [corner]: value });
   }
 
-  const radiusValue = buildBorderRadiusValue({ horizontal, unit });
+  const radii = { 
+    topLeft: Number(horizontal.topLeft),
+    topRight: Number(horizontal.topRight),
+    bottomRight: Number(horizontal.bottomRight),
+    bottomLeft: Number(horizontal.bottomLeft)
+  }
+  const radiusValue = buildBorderRadiusValue({ horizontal: radii, unit });
   const formattedDeclaration = formatBorderRadiusDeclaration(radiusValue);
 
   return (
