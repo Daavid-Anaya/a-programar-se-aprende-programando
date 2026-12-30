@@ -2,12 +2,12 @@ import { useState } from 'react'
 import './App.css'
 import { buildBorderRadiusValue, formatBorderRadiusDeclaration } from './lib/borderRadius'
 import { CornerControl } from './components/CornerControl'
-import { sanitizeRadius } from './lib/sanitizeRadius'
+import { UnitSelector } from './components/UnitSelector'
+import { MAX_RADIUS, sanitizeRadius } from './lib/sanitizeRadius'
 
 function App() {
   const [horizontal, setHorizontal] = useState({ topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 });
-  const [unit] = useState('px');
-
+  const [unit, setUnit] = useState('px');
   const [warnings, setWarnings] = useState({topLeft: null, topRight: null, bottomRight: null, bottomLeft: null});
 
   const handleCornerChange = (corner, rawValue) => {
@@ -15,6 +15,18 @@ function App() {
 
     setHorizontal({ ...horizontal, [corner]: value });
     setWarnings({ ...warnings, [corner]: warning });
+  }
+
+  const handleUnitChange = (nextUnit) => {
+    const max = MAX_RADIUS[nextUnit];
+
+    setUnit(nextUnit);
+    setHorizontal({
+      topLeft: Math.min(horizontal.topLeft, max),
+      topRight: Math.min(horizontal.topRight, max),
+      bottomRight: Math.min(horizontal.bottomRight, max),
+      bottomLeft: Math.min(horizontal.bottomLeft, max)
+    })
   }
 
   const radii = { 
@@ -39,10 +51,11 @@ function App() {
       </section>
 
       <section>
-        <CornerControl id="top-left" label="Superior izquierda" value={horizontal.topLeft} onChange={(value) => handleCornerChange('topLeft', value)} warning={warnings.topLeft} />
-        <CornerControl id="top-right" label="Superior derecha" value={horizontal.topRight} onChange={(value) => handleCornerChange('topRight', value)} warning={warnings.topRight} />
-        <CornerControl id="bottom-right" label="Inferior derecha" value={horizontal.bottomRight} onChange={(value) => handleCornerChange('bottomRight', value)} warning={warnings.bottomRight} />
-        <CornerControl id="bottom-left" label="Inferior izquierda" value={horizontal.bottomLeft} onChange={(value) => handleCornerChange('bottomLeft', value)} warning={warnings.bottomLeft} />
+        <UnitSelector unit={unit} onChange={handleUnitChange} />
+        <CornerControl id="top-left" label="Superior izquierda" value={horizontal.topLeft} onChange={(value) => handleCornerChange('topLeft', value)} warning={warnings.topLeft} max={MAX_RADIUS[unit]} />
+        <CornerControl id="top-right" label="Superior derecha" value={horizontal.topRight} onChange={(value) => handleCornerChange('topRight', value)} warning={warnings.topRight} max={MAX_RADIUS[unit]} />
+        <CornerControl id="bottom-right" label="Inferior derecha" value={horizontal.bottomRight} onChange={(value) => handleCornerChange('bottomRight', value)} warning={warnings.bottomRight} max={MAX_RADIUS[unit]} />
+        <CornerControl id="bottom-left" label="Inferior izquierda" value={horizontal.bottomLeft} onChange={(value) => handleCornerChange('bottomLeft', value)} warning={warnings.bottomLeft} max={MAX_RADIUS[unit]} />
       </section>
     </main>
   )

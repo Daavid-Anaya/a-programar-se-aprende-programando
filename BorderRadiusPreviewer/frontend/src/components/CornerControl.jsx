@@ -1,4 +1,4 @@
-export function CornerControl({ id, label, value, onChange, warning }) {
+export function CornerControl({ id, label, value, onChange, warning, max }) {
   const handleBlur = () => {
     if (value === '') {
       onChange('0')
@@ -12,7 +12,7 @@ export function CornerControl({ id, label, value, onChange, warning }) {
         id={id}
         type="range"
         min="0"
-        max="200"
+        max={max}
         value={Number(value)}
         onChange={(e) => onChange(e.target.value)}
       />
