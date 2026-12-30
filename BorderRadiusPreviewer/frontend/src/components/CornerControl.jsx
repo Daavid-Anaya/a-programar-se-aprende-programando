@@ -1,4 +1,4 @@
-export function CornerControl({ id, label, value, onChange }) {
+export function CornerControl({ id, label, value, onChange, warning }) {
   const handleBlur = () => {
     if (value === '') {
       onChange('0')
@@ -25,6 +25,7 @@ export function CornerControl({ id, label, value, onChange }) {
         onChange={(e) => onChange(e.target.value)}
         onBlur={handleBlur}
       />
+      <p aria-live="polite">{warning}</p>
     </div>
   )
 }
