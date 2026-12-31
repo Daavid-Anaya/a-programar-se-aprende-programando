@@ -4,6 +4,7 @@ import { buildBorderRadiusValue, formatBorderRadiusDeclaration } from './lib/bor
 import { CornerControl } from './components/CornerControl'
 import { UnitSelector } from './components/UnitSelector'
 import { ModeSelector } from './components/ModeSelector'
+import { CodeOutput } from './components/CodeOutput'
 import { MAX_RADIUS, sanitizeRadius } from './lib/sanitizeRadius'
 
 function App() {
@@ -83,7 +84,7 @@ function App() {
 
       <section>
         <div style={{ width: 300, height: 200, backgroundColor: 'gold', borderRadius: radiusValue }} />
-        <code>{formattedDeclaration}</code>
+        <CodeOutput declaration={formattedDeclaration}/>
       </section>
 
       <section>
