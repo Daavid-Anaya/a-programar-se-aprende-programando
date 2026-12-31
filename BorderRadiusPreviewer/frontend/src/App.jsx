@@ -3,12 +3,14 @@ import './App.css'
 import { buildBorderRadiusValue, formatBorderRadiusDeclaration } from './lib/borderRadius'
 import { CornerControl } from './components/CornerControl'
 import { UnitSelector } from './components/UnitSelector'
+import { ModeSelector } from './components/ModeSelector'
 import { MAX_RADIUS, sanitizeRadius } from './lib/sanitizeRadius'
 
 function App() {
   const [horizontal, setHorizontal] = useState({ topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 });
   const [unit, setUnit] = useState('px');
   const [warnings, setWarnings] = useState({topLeft: null, topRight: null, bottomRight: null, bottomLeft: null});
+  const [mode, setMode] = useState('simple');
 
   const handleCornerChange = (corner, rawValue) => {
     const { value, warning } = sanitizeRadius(rawValue, unit);
@@ -52,6 +54,7 @@ function App() {
       </section>
 
       <section>
+        <ModeSelector mode={mode} onChange={setMode} />
         <UnitSelector unit={unit} onChange={handleUnitChange} />
         <CornerControl id="top-left" label="Superior izquierda" value={horizontal.topLeft} onChange={(value) => handleCornerChange('topLeft', value)} warning={warnings.topLeft} max={MAX_RADIUS[unit]} />
         <CornerControl id="top-right" label="Superior derecha" value={horizontal.topRight} onChange={(value) => handleCornerChange('topRight', value)} warning={warnings.topRight} max={MAX_RADIUS[unit]} />
