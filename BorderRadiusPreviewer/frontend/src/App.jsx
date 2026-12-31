@@ -7,12 +7,15 @@ import { ModeSelector } from './components/ModeSelector'
 import { CodeOutput } from './components/CodeOutput'
 import { MAX_RADIUS, sanitizeRadius } from './lib/sanitizeRadius'
 
+const INITIAL_RADII = { topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 }
+const NO_WARNINGS = { topLeft: null, topRight: null, bottomRight: null, bottomLeft: null }
+
 function App() {
-  const [horizontal, setHorizontal] = useState({ topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 });
-  const [vertical, setVertical] = useState({ topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 });
+  const [horizontal, setHorizontal] = useState(INITIAL_RADII);
+  const [vertical, setVertical] = useState(INITIAL_RADII);
   const [unit, setUnit] = useState('px');
-  const [warnings, setWarnings] = useState({topLeft: null, topRight: null, bottomRight: null, bottomLeft: null});
-  const [verticalWarnings, setVerticalWarnings] = useState({topLeft: null, topRight: null, bottomRight: null, bottomLeft: null});
+  const [warnings, setWarnings] = useState(NO_WARNINGS);
+  const [verticalWarnings, setVerticalWarnings] = useState(NO_WARNINGS);
   const [mode, setMode] = useState('simple');
 
   const handleCornerChange = (corner, rawValue) => {
@@ -39,7 +42,7 @@ function App() {
       bottomRight: Math.min(horizontal.bottomRight, max),
       bottomLeft: Math.min(horizontal.bottomLeft, max)
     })
-    setWarnings({ topLeft: null, topRight: null, bottomRight: null, bottomLeft: null });
+    setWarnings(NO_WARNINGS);
     
     setVertical({
       topLeft: Math.min(vertical.topLeft, max),
@@ -47,7 +50,7 @@ function App() {
       bottomRight: Math.min(vertical.bottomRight, max),
       bottomLeft: Math.min(vertical.bottomLeft, max)
     })
-    setVerticalWarnings({ topLeft: null, topRight: null, bottomRight: null, bottomLeft: null });
+    setVerticalWarnings(NO_WARNINGS);
   }
 
   const handleModeChange = (nextMode) => {
@@ -55,7 +58,7 @@ function App() {
 
     if (nextMode === 'advanced') {
       setVertical(horizontal);
-      setVerticalWarnings({ topLeft: null, topRight: null, bottomRight: null, bottomLeft: null });
+      setVerticalWarnings(NO_WARNINGS);
     }
   }
 
