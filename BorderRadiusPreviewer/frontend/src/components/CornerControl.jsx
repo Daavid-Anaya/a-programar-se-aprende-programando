@@ -6,9 +6,23 @@ export function CornerControl({ id, label, value, onChange, warning, max }) {
   }
   
   return (
-    <div>
-      <label htmlFor={id}>{label}</label>
+    <div className='corner-control'>
+      <div className='control-row'>
+        <label htmlFor={id}>{label}</label>
+        <label className='visually-hidden' htmlFor={`${id}-field`}>{label}, valor</label>
+        <input 
+          className='control-field'
+          id={`${id}-field`}
+          type="text"
+          inputMode="numeric"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onBlur={handleBlur}
+        />
+      </div>
+
       <input
+        className='control-slider'
         id={id}
         type="range"
         min="0"
@@ -16,16 +30,7 @@ export function CornerControl({ id, label, value, onChange, warning, max }) {
         value={Number(value)}
         onChange={(e) => onChange(e.target.value)}
       />
-      <label htmlFor={`${id}-field`}>{label}, valor</label>
-      <input 
-        id={`${id}-field`}
-        type="text"
-        inputMode="numeric"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={handleBlur}
-      />
-      <p aria-live="polite">{warning}</p>
+      <p className='warning' aria-live="polite">{warning}</p>
     </div>
   )
 }

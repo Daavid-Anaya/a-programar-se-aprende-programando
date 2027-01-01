@@ -38,6 +38,46 @@
   background-color: var(--primary-container)
 }
 
+.corners {
+  display: grid;
+  gap: 12px;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.control-slider {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: var(--primary);
+}
+
+.corner-card {
+  background-color: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.control-field {
+  width: 64px;
+  padding: 4px 8px;
+  text-align: right;
+  font-family: var(--font-mono);
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+}
+
+.warning {
+  margin: 0;
+  color: var(--error);
+  font-size: 12px;
+}
+
 @media (max-width: 1023px) {
   .workbench {
     grid-template-columns: 1fr;
