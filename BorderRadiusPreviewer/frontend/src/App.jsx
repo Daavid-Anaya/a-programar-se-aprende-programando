@@ -89,65 +89,70 @@ function App() {
   const formattedDeclaration = formatBorderRadiusDeclaration(radiusValue);
 
   return (
-    <main className="App">
-      <header className="App-header">
+    <main className="app">
+      <header className="app-header">
         <h1 className='app-title' translate='no'>Border Radius Previewer</h1>
         <button type='button' onClick={handleReset}>Restablecer</button>
       </header>
 
-      <section>
-        <div style={{ width: 300, height: 200, backgroundColor: 'gold', borderRadius: radiusValue }} />
-        <CodeOutput declaration={formattedDeclaration}/>
-      </section>
+      <div className='workbench'>
+        <section className='controls'>
+          <ModeSelector mode={mode} onChange={handleModeChange} />
+          <UnitSelector unit={unit} onChange={handleUnitChange} />
 
-      <section>
-        <ModeSelector mode={mode} onChange={handleModeChange} />
-        <UnitSelector unit={unit} onChange={handleUnitChange} />
-        <CornerControl id="top-left" label={mode === 'advanced' ? 'Superior izquierda, radio horizontal' : 'Superior izquierda'} value={horizontal.topLeft} onChange={(value) => handleCornerChange('topLeft', value)} warning={warnings.topLeft} max={MAX_RADIUS[unit]} />
-        {mode === 'advanced' && (
-          <CornerControl
-            id="top-left-vertical"
-            label="Superior izquierda, radio vertical"
-            value={vertical.topLeft}
-            onChange={(value) => handleVerticalChange('topLeft', value)}
-            warning={verticalWarnings.topLeft}
-            max={MAX_RADIUS[unit]}
-          />
-        )}
-        <CornerControl id="top-right" label={mode === 'advanced' ? 'Superior derecha, radio horizontal' : 'Superior derecha'} value={horizontal.topRight} onChange={(value) => handleCornerChange('topRight', value)} warning={warnings.topRight} max={MAX_RADIUS[unit]} />
-        {mode === 'advanced' && (
-          <CornerControl
-            id="top-right-vertical"
-            label="Superior derecha, radio vertical"
-            value={vertical.topRight}
-            onChange={(value) => handleVerticalChange('topRight', value)}
-            warning={verticalWarnings.topRight}
-            max={MAX_RADIUS[unit]}
-          />
-        )}
-        <CornerControl id="bottom-right" label={mode === 'advanced' ? 'Inferior derecha, radio horizontal' : 'Inferior derecha'} value={horizontal.bottomRight} onChange={(value) => handleCornerChange('bottomRight', value)} warning={warnings.bottomRight} max={MAX_RADIUS[unit]} />
-        {mode === 'advanced' && (
-          <CornerControl
-            id="bottom-right-vertical"
-            label="Inferior derecha, radio vertical"
-            value={vertical.bottomRight}
-            onChange={(value) => handleVerticalChange('bottomRight', value)}
-            warning={verticalWarnings.bottomRight}
-            max={MAX_RADIUS[unit]}
-          />
-        )}
-        <CornerControl id="bottom-left" label={mode === 'advanced' ? 'Inferior izquierda, radio horizontal' : 'Inferior izquierda'} value={horizontal.bottomLeft} onChange={(value) => handleCornerChange('bottomLeft', value)} warning={warnings.bottomLeft} max={MAX_RADIUS[unit]} />
-        {mode === 'advanced' && (
-          <CornerControl
-            id="bottom-left-vertical"
-            label="Inferior izquierda, radio vertical"
-            value={vertical.bottomLeft}
-            onChange={(value) => handleVerticalChange('bottomLeft', value)}
-            warning={verticalWarnings.bottomLeft}
-            max={MAX_RADIUS[unit]}
-          />
-        )}
-      </section>
+          <CornerControl id="top-left" label={mode === 'advanced' ? 'Superior izquierda, radio horizontal' : 'Superior izquierda'} value={horizontal.topLeft} onChange={(value) => handleCornerChange('topLeft', value)} warning={warnings.topLeft} max={MAX_RADIUS[unit]} />
+          {mode === 'advanced' && (
+            <CornerControl
+              id="top-left-vertical"
+              label="Superior izquierda, radio vertical"
+              value={vertical.topLeft}
+              onChange={(value) => handleVerticalChange('topLeft', value)}
+              warning={verticalWarnings.topLeft}
+              max={MAX_RADIUS[unit]}
+            />
+          )}
+          <CornerControl id="top-right" label={mode === 'advanced' ? 'Superior derecha, radio horizontal' : 'Superior derecha'} value={horizontal.topRight} onChange={(value) => handleCornerChange('topRight', value)} warning={warnings.topRight} max={MAX_RADIUS[unit]} />
+          {mode === 'advanced' && (
+            <CornerControl
+              id="top-right-vertical"
+              label="Superior derecha, radio vertical"
+              value={vertical.topRight}
+              onChange={(value) => handleVerticalChange('topRight', value)}
+              warning={verticalWarnings.topRight}
+              max={MAX_RADIUS[unit]}
+            />
+          )}
+          <CornerControl id="bottom-right" label={mode === 'advanced' ? 'Inferior derecha, radio horizontal' : 'Inferior derecha'} value={horizontal.bottomRight} onChange={(value) => handleCornerChange('bottomRight', value)} warning={warnings.bottomRight} max={MAX_RADIUS[unit]} />
+          {mode === 'advanced' && (
+            <CornerControl
+              id="bottom-right-vertical"
+              label="Inferior derecha, radio vertical"
+              value={vertical.bottomRight}
+              onChange={(value) => handleVerticalChange('bottomRight', value)}
+              warning={verticalWarnings.bottomRight}
+              max={MAX_RADIUS[unit]}
+            />
+          )}
+          <CornerControl id="bottom-left" label={mode === 'advanced' ? 'Inferior izquierda, radio horizontal' : 'Inferior izquierda'} value={horizontal.bottomLeft} onChange={(value) => handleCornerChange('bottomLeft', value)} warning={warnings.bottomLeft} max={MAX_RADIUS[unit]} />
+          {mode === 'advanced' && (
+            <CornerControl
+              id="bottom-left-vertical"
+              label="Inferior izquierda, radio vertical"
+              value={vertical.bottomLeft}
+              onChange={(value) => handleVerticalChange('bottomLeft', value)}
+              warning={verticalWarnings.bottomLeft}
+              max={MAX_RADIUS[unit]}
+            />
+          )}
+
+          <CodeOutput declaration={formattedDeclaration} />
+        </section>
+        
+        <section className='preview'>
+          <div style={{ width: 300, height: 200, backgroundColor: 'gold', borderRadius: radiusValue }} />
+        </section>
+      </div>
+
     </main>
   )
 }
