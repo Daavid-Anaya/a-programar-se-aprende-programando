@@ -62,6 +62,15 @@ function App() {
     }
   }
 
+  const handleReset = () => {
+    setHorizontal(INITIAL_RADII);
+    setVertical(INITIAL_RADII);
+    setWarnings(NO_WARNINGS);
+    setVerticalWarnings(NO_WARNINGS);
+    setUnit('px');
+    setMode('simple')
+  }
+
   const radii = { 
     topLeft: Number(horizontal.topLeft),
     topRight: Number(horizontal.topRight),
@@ -83,6 +92,7 @@ function App() {
     <main className="App">
       <header className="App-header">
         <h1 className='app-title' translate='no'>Border Radius Previewer</h1>
+        <button type='button' onClick={handleReset}>Restablecer</button>
       </header>
 
       <section>
