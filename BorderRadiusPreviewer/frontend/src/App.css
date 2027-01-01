@@ -13,3 +13,37 @@
   border: 1px solid var(--outline-variant);
   border-radius: 16px;
 }
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  padding: 24px;
+  background-color: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 16px;
+}
+
+.preview-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+}
+
+.preview-box {
+  width: 300px;
+  height: 200px;
+  margin: auto;
+  background-color: var(--primary-container)
+}
+
+@media (max-width: 1023px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    order: -1;
+  }
+}

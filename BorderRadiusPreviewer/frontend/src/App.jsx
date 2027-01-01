@@ -149,7 +149,12 @@ function App() {
         </section>
         
         <section className='preview'>
-          <div style={{ width: 300, height: 200, backgroundColor: 'gold', borderRadius: radiusValue }} />
+          <div className='preview-labels'>
+            <span>Vista previa en vivo</span>
+            <span>300 × 200 px</span>
+          </div>
+
+          <div className='preview-box' style={{ borderRadius: radiusValue }} />
         </section>
       </div>
 
