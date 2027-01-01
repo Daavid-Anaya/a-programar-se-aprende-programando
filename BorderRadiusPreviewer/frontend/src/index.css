@@ -28,10 +28,30 @@
   --on-surface-variant: #434655;
   --outline: #747686;
   --outline-variant: #C4C5D7;
+
+  /* tipografías */
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Work Sans", sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+
 }
 
 body {
   margin: 0;
   background-color: var(--background);
   color: var(--on-surface);
+  font-family: var(--font-body);
+}
+
+h1 {
+  font-family: var(--font-heading);
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+button, input {
+  font: inherit;
 }
